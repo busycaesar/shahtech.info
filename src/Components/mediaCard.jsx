@@ -2,32 +2,43 @@
 import React, { useState } from "react";
 import Card from "./card";
 
-// Card with a cover image on top. If the image fails, a plain navy block stays.
-export default function MediaCard({ href, image, aspect = "2 / 1", badge, children }) {
+// Image area for the top of a card. If the image is missing or fails, a plain navy block stays.
+// Children are laid over the image, e.g. a badge.
+export function CoverImage({ image, aspect = "2 / 1", children }) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
+    <div
+      style={{
+        position: "relative",
+        aspectRatio: aspect,
+        flexShrink: 0,
+        background: "#1b2a41",
+        overflow: "hidden",
+      }}
+    >
+      {image && !imageFailed && (
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      )}
+      {children}
+    </div>
+  );
+}
+
+// Card with a cover image on top.
+export default function MediaCard({ href, image, aspect = "2 / 1", badge, children }) {
+  return (
     <Card href={href} padded={false}>
-      <div
-        style={{
-          position: "relative",
-          aspectRatio: aspect,
-          flexShrink: 0,
-          background: "#1b2a41",
-          overflow: "hidden",
-        }}
-      >
-        {image && !imageFailed && (
-          <img
-            src={image}
-            alt=""
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        )}
+      <CoverImage image={image} aspect={aspect}>
         {badge && (
           <span
+            className="blinking-badge"
             style={{
               position: "absolute",
               top: "0.6em",
@@ -44,7 +55,7 @@ export default function MediaCard({ href, image, aspect = "2 / 1", badge, childr
             {badge}
           </span>
         )}
-      </div>
+      </CoverImage>
       <div
         style={{
           padding: "0.75em 1em",

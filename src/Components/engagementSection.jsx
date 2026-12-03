@@ -1,8 +1,17 @@
 import React from "react";
 import { formatDate } from "@/Lib/formatDate";
+import { getTalkCover } from "@/Lib";
+import { CoverImage } from "./mediaCard";
 
-const ACCENT_UPCOMING = "#2d6a4f";
+const ACCENT_ACTIVE = "#2d6a4f";
 const ACCENT_PAST = "#1b2a41";
+
+// Each talk state's card accent, blinking badge, and whether it has a cover photo yet.
+const STATES = {
+  ongoing: { accent: ACCENT_ACTIVE, badge: "ONGOING", hasCover: false },
+  upcoming: { accent: ACCENT_ACTIVE, badge: "RSVP NOW", hasCover: false },
+  past: { accent: ACCENT_PAST, badge: null, hasCover: true },
+};
 
 // Dark pill linking to something from the talk, like its slides or code.
 function ResourcePill({ label, url }) {
@@ -34,7 +43,7 @@ function ResourcePill({ label, url }) {
   );
 }
 
-export default function EngagementSection({ engagement, upcoming = false }) {
+export default function EngagementSection({ engagement, state }) {
   const {
     title,
     talkTitle,
@@ -58,7 +67,7 @@ export default function EngagementSection({ engagement, upcoming = false }) {
     { label: "YouTube", url: afterEvent?.youtube },
   ].filter((link) => link.url);
 
-  const accentColor = upcoming ? ACCENT_UPCOMING : ACCENT_PAST;
+  const { accent: accentColor, badge, hasCover } = STATES[state];
   const hasResources = resourceLinks.length > 0 || afterEventLinks.length > 0;
 
   const openEventPage = () => window.open(eventPage, "_blank", "noopener,noreferrer");
@@ -71,7 +80,7 @@ export default function EngagementSection({ engagement, upcoming = false }) {
           borderRadius: "14px",
           boxShadow: "0 2px 12px rgba(27,42,65,0.07)",
           borderLeft: `4px solid ${accentColor}`,
-          padding: "1.25em 1.5em",
+          overflow: "hidden",
           marginBottom: 0,
           cursor: "pointer",
           transition: "box-shadow 0.15s",
@@ -82,16 +91,35 @@ export default function EngagementSection({ engagement, upcoming = false }) {
       onMouseEnter={(e) => (e.currentTarget.style.boxShadow = "0 4px 20px rgba(27,42,65,0.14)")}
       onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "0 2px 12px rgba(27,42,65,0.07)")}
     >
+      {hasCover && <CoverImage image={getTalkCover(engagement)} aspect="16 / 9" />}
+      <div style={{ padding: "1.25em 1.5em", display: "flex", flexDirection: "column", flex: 1 }}>
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
+            flexDirection: "column",
             alignItems: "flex-start",
-            gap: "1em",
-            flexWrap: "wrap",
+            gap: "0.5em",
             marginBottom: "0.35em",
           }}
         >
+          {badge && (
+            <span
+              className="blinking-badge"
+              style={{
+                display: "inline-block",
+                padding: "0.25em 0.9em",
+                borderRadius: "999px",
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                background: "#2d6a4f",
+                color: "#ffffff",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {badge}
+            </span>
+          )}
           <h2
             style={{
               margin: 0,
@@ -103,25 +131,6 @@ export default function EngagementSection({ engagement, upcoming = false }) {
           >
             {title}
           </h2>
-          {upcoming && (
-            <span
-              className="rsvp-badge"
-              style={{
-                display: "inline-block",
-                padding: "0.25em 0.9em",
-                borderRadius: "999px",
-                fontSize: "0.75rem",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                background: "#2d6a4f",
-                color: "#ffffff",
-                whiteSpace: "nowrap",
-                alignSelf: "flex-start",
-              }}
-            >
-              RSVP NOW
-            </span>
-          )}
         </div>
 
         {/* TODO: add talkTitle to each entry in engagements.json */}
@@ -189,6 +198,7 @@ export default function EngagementSection({ engagement, upcoming = false }) {
             })}
           </div>
         )}
+      </div>
     </div>
   );
 }

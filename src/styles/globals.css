@@ -110,7 +110,7 @@ p {
   margin: 1em 0;
 }
 
-@keyframes rsvp-blink {
+@keyframes badge-blink {
   0%,
   100% {
     opacity: 1;
@@ -122,8 +122,8 @@ p {
   }
 }
 
-.rsvp-badge {
-  animation: rsvp-blink 1.4s ease-in-out infinite;
+.blinking-badge {
+  animation: badge-blink 1.4s ease-in-out infinite;
 }
 
 @media screen and (max-width: 1200px) {

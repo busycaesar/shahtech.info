@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
-import { isPastTalk } from "@/Lib";
+import { isPastTalk, isOngoingTalk } from "@/Lib";
 import EngagementSection from "@/Components/engagementSection";
 import Label from "@/Components/label";
 import { Row, Col, Button } from "react-bootstrap";
@@ -30,7 +30,7 @@ function SeeAllTalks({ past }) {
   );
 }
 
-function EngagementGrid({ engagements, upcoming }) {
+function EngagementGrid({ engagements, state }) {
   return (
     <Row className="align-items-stretch">
       {engagements.map((engagement) => (
@@ -42,7 +42,7 @@ function EngagementGrid({ engagements, upcoming }) {
           sm={12}
           className="mb-3 d-flex"
         >
-          <EngagementSection engagement={engagement} upcoming={upcoming} />
+          <EngagementSection engagement={engagement} state={state} />
         </Col>
       ))}
     </Row>
@@ -74,10 +74,12 @@ function CommunityLogos({ communities }) {
   );
 }
 
-export default function Speaking({ engagements, communities }) {
+export default function Speaking({ engagements, communities, today }) {
+  const ongoing = engagements.filter((e) => isOngoingTalk(e, today));
+  const notToday = engagements.filter((e) => !isOngoingTalk(e, today));
   // Upcoming: next event first. Past: most recent first.
-  const upcoming = engagements.filter((e) => e.status === "upcoming").sort(byDate);
-  const past = engagements.filter(isPastTalk).sort(byDate).reverse();
+  const upcoming = notToday.filter((e) => e.status === "upcoming").sort(byDate);
+  const past = notToday.filter(isPastTalk).sort(byDate).reverse();
 
   return (
     <div id="speaking" className="content-section">
@@ -87,17 +89,24 @@ export default function Speaking({ engagements, communities }) {
 
       <CommunityLogos communities={communities} />
 
+      {ongoing.length > 0 && (
+        <div style={{ marginBottom: "2em" }}>
+          <Label tone="green">Ongoing</Label>
+          <EngagementGrid engagements={ongoing} state="ongoing" />
+        </div>
+      )}
+
       {upcoming.length > 0 && (
         <div style={{ marginBottom: "2em" }}>
           <Label tone="green">Upcoming</Label>
-          <EngagementGrid engagements={upcoming} upcoming />
+          <EngagementGrid engagements={upcoming} state="upcoming" />
         </div>
       )}
 
       {past.length > 0 && (
         <div>
           <Label tone="gray">Past</Label>
-          <EngagementGrid engagements={past.slice(0, PAST_TALKS_SHOWN)} />
+          <EngagementGrid engagements={past.slice(0, PAST_TALKS_SHOWN)} state="past" />
           {past.length > PAST_TALKS_SHOWN && <SeeAllTalks past={past} />}
         </div>
       )}
