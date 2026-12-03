@@ -8,6 +8,7 @@ import {
   pickBlogsToShow,
   isPastTalk,
   getPastCommunities,
+  getToday,
 } from "@/Lib";
 import {
   About,
@@ -20,19 +21,23 @@ import {
 const CONTENT_REFRESH_SECONDS = 3600;
 
 export const getStaticProps = async () => {
-  const [allVideos, { bio, certificates }, engagements, allBlogs] = await Promise.all([
-    getAllLongVideos(),
-    getProfile(),
-    getEngagements(),
-    getAllBlogs(),
-  ]);
+  const [allVideos, { nameArt, tagline, bio, certificates }, engagements, allBlogs] =
+    await Promise.all([
+      getAllLongVideos(),
+      getProfile(),
+      getEngagements(),
+      getAllBlogs(),
+    ]);
   return {
     props: {
       videos: pickVideosToShow(allVideos),
       videoCount: allVideos.length,
+      nameArt,
+      tagline,
       bio,
       certificates,
       engagements,
+      today: getToday(),
       blogs: pickBlogsToShow(allBlogs),
       blogCount: allBlogs.length,
     },
@@ -43,9 +48,12 @@ export const getStaticProps = async () => {
 export default function Home({
   videos,
   videoCount,
+  nameArt,
+  tagline,
   bio,
   certificates,
   engagements,
+  today,
   blogs,
   blogCount,
 }) {
@@ -59,8 +67,8 @@ export default function Home({
 
   return (
     <>
-      <About bio={bio} stats={stats} />
-      <Speaking engagements={engagements} communities={communities} />
+      <About nameArt={nameArt} tagline={tagline} bio={bio} stats={stats} />
+      <Speaking engagements={engagements} communities={communities} today={today} />
       <BlogsAndVideos blogs={blogs} videos={videos} />
       <Projects />
       <Certificates certificates={certificates} />

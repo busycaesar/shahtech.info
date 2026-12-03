@@ -19,18 +19,34 @@ export const HIDDEN_REPOS = [
   "Embeddings_And_Cosine_Similarity",
 ];
 
+// YouTube video IDs (the part after "watch?v=") never shown on the site. Still counted in stats.
+export const HIDDEN_VIDEOS = [
+  // Applied PR after 1 year course || New OINP program
+  "a_naK4EgsYo",
+];
+
+// Decides which day counts as "today", e.g. for marking a talk as ongoing.
+export const SITE_TIME_ZONE = "America/Toronto";
+
 export const YOUTUBE_URL = "https://youtube.com/@busycaesar";
 export const BLOG_URL = "https://dev.to/busycaesar";
 export const FREECODECAMP_BLOG_URL = "https://www.freecodecamp.org/news/author/busycaesar/";
 
-export const SOCIAL_LINKS = [
+// Social links about software engineering and developer relations, most relevant first.
+export const PROFESSIONAL_LINKS = [
   "https://linkedin.com/in/busycaesar",
+  // Second on purpose: growing the X audience is a current goal.
   "https://x.com/busycaesar",
   "https://github.com/busycaesar",
-  BLOG_URL,
-  FREECODECAMP_BLOG_URL,
-  "https://bsky.app/profile/busycaesar.bsky.social",
-  "https://medium.com/@busycaesar",
   YOUTUBE_URL,
+  FREECODECAMP_BLOG_URL,
+  BLOG_URL,
+  "https://medium.com/@busycaesar",
+  "https://bsky.app/profile/busycaesar.bsky.social",
+];
+
+// Social links about personal life outside tech, shown after the professional ones.
+export const PERSONAL_LINKS = [
   "https://instagram.com/busycaesar",
+  "https://www.strava.com/athletes/busycaesar",
 ];

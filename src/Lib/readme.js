@@ -2,6 +2,7 @@ const README_URL =
   "https://raw.githubusercontent.com/busycaesar/busycaesar/Master/README.md";
 
 const ISSUERS = [
+  { match: /claude|anthropic/i, name: "Anthropic", domain: "claude.com" },
   { match: /databricks/i, name: "Databricks", domain: "databricks.com" },
   { match: /google/i, name: "Google Cloud", domain: "cloud.google.com" },
   { match: /microsoft|azure/i, name: "Microsoft", domain: "microsoft.com" },
@@ -11,6 +12,40 @@ const ISSUERS = [
 const findIssuer = (certificateName) => {
   const issuer = ISSUERS.find(({ match }) => match.test(certificateName));
   return issuer ? { name: issuer.name, domain: issuer.domain } : null;
+};
+
+// The ASCII-art name inside the README's <pre> block, without the blank lines around it.
+const parseNameArt = (readme) => {
+  const art = readme.match(/<pre>\n?([\s\S]*?)<\/pre>/)?.[1].replace(/^\n+|\s+$/g, "");
+  if (!art) {
+    throw new Error(`No ASCII-art name found in a <pre> block in ${README_URL}`);
+  }
+  return art;
+};
+
+// A README link may leave out "https://", e.g. "(dev.to)", so one is added.
+const toAbsoluteUrl = (url) => (/^[a-z]+:/i.test(url) ? url : `https://${url}`);
+
+const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+// The tagline is the first paragraph after the ASCII-art name block.
+// Returns its parts in order: plain text as { text }, links as { text, url }.
+const parseTagline = (readme) => {
+  const afterArt = readme.split("</pre>")[1] ?? "";
+  const line = afterArt.trim().split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
+  if (!line || /^[[!<#]/.test(line)) {
+    throw new Error(`No tagline paragraph found right after the </pre> block in ${README_URL}`);
+  }
+
+  const parts = [];
+  let textStart = 0;
+  for (const match of line.matchAll(MARKDOWN_LINK)) {
+    parts.push({ text: line.slice(textStart, match.index) });
+    parts.push({ text: match[1], url: toAbsoluteUrl(match[2]) });
+    textStart = match.index + match[0].length;
+  }
+  parts.push({ text: line.slice(textStart) });
+  return parts.filter((part) => part.text);
 };
 
 // The bio is the paragraph right above the first "---" divider, below the badges.
@@ -49,5 +84,10 @@ export const getProfile = async () => {
   }
 
   const readme = await response.text();
-  return { bio: parseBio(readme), certificates: parseCertificates(readme) };
+  return {
+    nameArt: parseNameArt(readme),
+    tagline: parseTagline(readme),
+    bio: parseBio(readme),
+    certificates: parseCertificates(readme),
+  };
 };
