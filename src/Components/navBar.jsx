@@ -10,10 +10,10 @@ import ListItemText from "@mui/material/ListItemText";
 import MenuIcon from "@mui/icons-material/Menu";
 import Toolbar from "@mui/material/Toolbar";
 import Button from "@mui/material/Button";
-import ProfilePhoto from "../Photos/profile-photo.jpg";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { PROFILE_PHOTO_URL } from "@/siteConfig";
 
 const drawerWidth = 240;
 
@@ -33,7 +33,7 @@ export default function DrawerAppBar(props) {
       >
         <div className="flex flex-col items-center">
           <Image
-            src={ProfilePhoto}
+            src={PROFILE_PHOTO_URL}
             width={150}
             height={150}
             id="profile-photo"
@@ -77,7 +77,7 @@ export default function DrawerAppBar(props) {
           </IconButton>
           <div className="nav-bar-vertical flex flex-col items-center">
             <Image
-              src={ProfilePhoto}
+              src={PROFILE_PHOTO_URL}
               width={175}
               height={175}
               id="profile-photo"
