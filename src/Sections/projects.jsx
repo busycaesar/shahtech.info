@@ -2,15 +2,15 @@ import React from "react";
 import { useEffect, useState } from "react";
 import { Row, Col, Button } from "react-bootstrap";
 import ProjectSection from "@/Components/projectSection";
-import { getPinnedRepos } from "@/Lib";
+import { getProjects } from "@/Lib";
 
-// Shows the repos pinned on the GitHub profile, so pinning a repo updates the site.
+// Shows the top pinned repos, then the most recently worked-on ones, so GitHub activity updates the site.
 export default function Projects() {
   const [projects, setProjects] = useState([]);
   useEffect(() => {
-    getPinnedRepos()
-      .then((data) => setProjects(data))
-      .catch((error) => console.log(error));
+    getProjects()
+      .then(setProjects)
+      .catch((error) => console.error(error));
   }, []);
   return (
     <div id="projects" className="content-section">
@@ -19,7 +19,7 @@ export default function Projects() {
       </h1>
       <Row className="align-items-stretch">
         {projects.map((project) => (
-          <Col key={project.url} lg={4} md={6} sm={12} className="mb-3 d-flex">
+          <Col key={project.url} xl={3} lg={4} md={6} sm={12} className="mb-3 d-flex">
             <ProjectSection {...project} />
           </Col>
         ))}
