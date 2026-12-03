@@ -4,6 +4,36 @@ import { formatDate } from "@/Lib/formatDate";
 const ACCENT_UPCOMING = "#2d6a4f";
 const ACCENT_PAST = "#1b2a41";
 
+// Dark pill linking to something from the talk, like its slides or code.
+function ResourcePill({ label, url }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        height: "32px",
+        padding: "0 0.75em",
+        borderRadius: "0.5rem",
+        fontSize: "0.8rem",
+        fontWeight: 600,
+        background: "#1b2a41",
+        color: "#f1f2ee",
+        letterSpacing: "0.02em",
+        textDecoration: "none",
+        transition: "opacity 0.15s",
+      }}
+      onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
+      onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+    >
+      {label}
+    </a>
+  );
+}
+
 export default function EngagementSection({ engagement, upcoming = false }) {
   const {
     title,
@@ -17,6 +47,11 @@ export default function EngagementSection({ engagement, upcoming = false }) {
     afterEvent,
   } = engagement;
 
+  const resourceLinks = [
+    { label: "Slides", url: slides },
+    { label: "Code", url: code },
+  ].filter((link) => link.url);
+
   const afterEventLinks = [
     { label: "LinkedIn", url: afterEvent?.linkedin },
     { label: "X", url: afterEvent?.x },
@@ -24,7 +59,7 @@ export default function EngagementSection({ engagement, upcoming = false }) {
   ].filter((link) => link.url);
 
   const accentColor = upcoming ? ACCENT_UPCOMING : ACCENT_PAST;
-  const hasResources = slides || code || afterEventLinks.length > 0;
+  const hasResources = resourceLinks.length > 0 || afterEventLinks.length > 0;
 
   const openEventPage = () => window.open(eventPage, "_blank", "noopener,noreferrer");
 
@@ -119,58 +154,9 @@ export default function EngagementSection({ engagement, upcoming = false }) {
 
         {hasResources && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5em", alignItems: "center", marginTop: "auto", paddingTop: "1em" }}>
-            {slides && (
-              <a
-                href={slides}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  height: "32px",
-                  padding: "0 0.75em",
-                  borderRadius: "999px",
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  background: "#1b2a41",
-                  color: "#f1f2ee",
-                  letterSpacing: "0.02em",
-                  textDecoration: "none",
-                  transition: "opacity 0.15s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-              >
-                Slides
-              </a>
-            )}
-            {code && (
-              <a
-                href={code}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  height: "32px",
-                  padding: "0 0.75em",
-                  borderRadius: "999px",
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  background: "#1b2a41",
-                  color: "#f1f2ee",
-                  letterSpacing: "0.02em",
-                  textDecoration: "none",
-                  transition: "opacity 0.15s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-              >
-                Code
-              </a>
-            )}
+            {resourceLinks.map(({ label, url }) => (
+              <ResourcePill key={label} label={label} url={url} />
+            ))}
             {afterEventLinks.map(({ label, url }) => {
               const hostname = new URL(url).hostname;
               return (
@@ -187,9 +173,6 @@ export default function EngagementSection({ engagement, upcoming = false }) {
                     justifyContent: "center",
                     width: "32px",
                     height: "32px",
-                    borderRadius: "999px",
-                    background: "#f3f4f6",
-                    overflow: "hidden",
                     transition: "opacity 0.15s",
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
@@ -199,7 +182,7 @@ export default function EngagementSection({ engagement, upcoming = false }) {
                   <img
                     src={`https://www.google.com/s2/favicons?sz=64&domain=${hostname}`}
                     alt={label}
-                    style={{ width: "28px", height: "28px", objectFit: "contain" }}
+                    className="h-8 w-8 object-contain rounded-lg"
                   />
                 </a>
               );
