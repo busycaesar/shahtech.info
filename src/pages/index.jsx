@@ -1,5 +1,14 @@
 import BuyMeACoffee from "@/Components/buyMeACoffee";
-import { getLongVideos, getCertificates } from "@/Lib";
+import {
+  getAllLongVideos,
+  pickVideosToShow,
+  getProfile,
+  getEngagements,
+  getAllBlogs,
+  pickBlogsToShow,
+  isPastTalk,
+  getPastCommunities,
+} from "@/Lib";
 import {
   About,
   Speaking,
@@ -11,22 +20,48 @@ import {
 const CONTENT_REFRESH_SECONDS = 3600;
 
 export const getStaticProps = async () => {
-  const [videos, certificates] = await Promise.all([
-    getLongVideos(),
-    getCertificates(),
+  const [allVideos, { bio, certificates }, engagements, allBlogs] = await Promise.all([
+    getAllLongVideos(),
+    getProfile(),
+    getEngagements(),
+    getAllBlogs(),
   ]);
   return {
-    props: { videos, certificates },
+    props: {
+      videos: pickVideosToShow(allVideos),
+      videoCount: allVideos.length,
+      bio,
+      certificates,
+      engagements,
+      blogs: pickBlogsToShow(allBlogs),
+      blogCount: allBlogs.length,
+    },
     revalidate: CONTENT_REFRESH_SECONDS,
   };
 };
 
-export default function Home({ videos, certificates }) {
+export default function Home({
+  videos,
+  videoCount,
+  bio,
+  certificates,
+  engagements,
+  blogs,
+  blogCount,
+}) {
+  const communities = getPastCommunities(engagements);
+  const stats = [
+    { value: engagements.filter(isPastTalk).length, label: "Talks given" },
+    { value: blogCount, label: "Blogs" },
+    { value: videoCount, label: "Videos" },
+    { value: certificates.length, label: "Certifications" },
+  ];
+
   return (
     <>
-      <About certificateCount={certificates.length} />
-      <Speaking />
-      <BlogsAndVideos videos={videos} />
+      <About bio={bio} stats={stats} />
+      <Speaking engagements={engagements} communities={communities} />
+      <BlogsAndVideos blogs={blogs} videos={videos} />
       <Projects />
       <Certificates certificates={certificates} />
       <footer

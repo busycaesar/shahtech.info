@@ -3,7 +3,7 @@ import React from "react";
 import { useState, useEffect } from "react";
 import { Row, Col, Button } from "react-bootstrap";
 import { AboutData } from "@/Data";
-import { BIO, getTagline } from "@/Data/content";
+import { TAGLINE } from "@/Data/content";
 import { BUSINESS_CALL_URL, MENTORSHIP_URL, SOCIAL_LINKS } from "@/siteConfig";
 
 const BOOKING_LINKS = [
@@ -11,7 +11,40 @@ const BOOKING_LINKS = [
   { label: "Work with me", url: BUSINESS_CALL_URL },
 ];
 
-export default function About({ certificateCount }) {
+// Keeps every social card's text on one line each, so the cards line up.
+const SINGLE_LINE = {
+  whiteSpace: "nowrap",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+};
+
+function Stats({ stats }) {
+  return (
+    <div className="flex flex-wrap" style={{ gap: "2.5em", marginTop: "1.75em" }}>
+      {stats.map(({ value, label }) => (
+        <div key={label}>
+          <div style={{ fontSize: "2.2rem", fontWeight: 700, lineHeight: 1, color: "#1b2a41" }}>
+            {value}
+          </div>
+          <div
+            style={{
+              marginTop: "0.35em",
+              fontSize: "0.75rem",
+              fontWeight: 600,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#6b7280",
+            }}
+          >
+            {label}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function About({ bio, stats }) {
   const [about, setAbout] = useState({});
 
   useEffect(() => {
@@ -26,12 +59,14 @@ export default function About({ certificateCount }) {
         <strong>{(about.name || "Dev J. Shah").toUpperCase()}</strong>
       </h1>
       <h2 style={{ fontSize: "1.6em", fontWeight: 500, marginTop: "0.4em" }}>
-        {getTagline(certificateCount)}
+        {TAGLINE}
       </h2>
 
       <p style={{ maxWidth: "46em", marginTop: "1em", lineHeight: 1.6 }}>
-        {BIO.join(" ")}
+        {bio}
       </p>
+
+      <Stats stats={stats} />
 
       <div className="flex flex-wrap gap-3" style={{ marginTop: "1.25em" }}>
         {BOOKING_LINKS.map(({ label, url }) => (
@@ -46,7 +81,7 @@ export default function About({ certificateCount }) {
       <Row className="text-center flex items-center" style={{ marginTop: "2em" }}>
         {SOCIAL_LINKS.map((link) => {
           const url = new URL(link);
-          const username = url.pathname.split("/");
+          const username = url.pathname.split("/").filter(Boolean).pop();
           return (
             <Col
               key={link}
@@ -62,8 +97,8 @@ export default function About({ certificateCount }) {
                 height: "160px",
                 display: "flex",
                 flexDirection: "column",
-                justifyContent: "center",
-                padding: "1em 1.25em",
+                justifyContent: "flex-start",
+                padding: "2em 0.5em 1em",
               }}
             >
               <a
@@ -77,12 +112,13 @@ export default function About({ certificateCount }) {
                   flexDirection: "column",
                   alignItems: "center",
                   textAlign: "center",
+                  minWidth: 0,
                 }}
               >
                 <img
                   src={`https://www.google.com/s2/favicons?sz=64&domain=${url.hostname}`}
                   alt={`Link to Dev's ${url.hostname}`}
-                  className="h-10 w-10 rounded-full"
+                  className="h-10 w-10 object-contain rounded-lg"
                 />
                 <div
                   style={{
@@ -90,14 +126,13 @@ export default function About({ certificateCount }) {
                     fontSize: "0.9rem",
                     fontWeight: 600,
                     color: "#1b2a41",
-                    wordBreak: "break-word",
+                    width: "100%",
                   }}
                 >
-                  {url.hostname}
-                  <br />
-                  <span style={{ fontWeight: 400, color: "#6b7280" }}>
-                    /{username[username.length - 1]}
-                  </span>
+                  <div style={SINGLE_LINE}>{url.hostname.replace(/^www\./, "")}</div>
+                  <div style={{ ...SINGLE_LINE, fontWeight: 400, color: "#6b7280" }} title={`/${username}`}>
+                    /{username}
+                  </div>
                 </div>
               </a>
             </Col>

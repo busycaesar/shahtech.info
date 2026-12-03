@@ -13,13 +13,17 @@ const findIssuer = (certificateName) => {
   return issuer ? { name: issuer.name, domain: issuer.domain } : null;
 };
 
-export const getCertificates = async () => {
-  const response = await fetch(README_URL);
-  if (!response.ok) {
-    throw new Error(`README ${README_URL} returned ${response.status}`);
+// The bio is the paragraph right above the first "---" divider, below the badges.
+const parseBio = (readme) => {
+  const intro = readme.split(/\n---\s*\n/)[0];
+  const bio = intro.trim().split(/\n\s*\n/).pop().replace(/\s+/g, " ").trim();
+  if (!bio || /^[[!<#]/.test(bio)) {
+    throw new Error(`No bio paragraph found above the first "---" in ${README_URL}`);
   }
+  return bio;
+};
 
-  const readme = await response.text();
+const parseCertificates = (readme) => {
   const section = readme.match(/##\s*Certificates\s*\n([\s\S]*?)(?:\n---|\n##\s)/);
   if (!section) {
     throw new Error(`No "## Certificates" section found in ${README_URL}`);
@@ -35,4 +39,15 @@ export const getCertificates = async () => {
     verifyUrl,
     issuer: findIssuer(name),
   }));
+};
+
+// One request for everything the site reads from the GitHub profile README.
+export const getProfile = async () => {
+  const response = await fetch(README_URL);
+  if (!response.ok) {
+    throw new Error(`README ${README_URL} returned ${response.status}`);
+  }
+
+  const readme = await response.text();
+  return { bio: parseBio(readme), certificates: parseCertificates(readme) };
 };
