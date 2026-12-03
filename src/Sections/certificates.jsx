@@ -11,7 +11,7 @@ export default function Certificates({ certificates }) {
       </h1>
       <Row className="align-items-stretch">
         {certificates.map((cert) => (
-          <Col key={cert.verifyUrl} lg={4} md={6} sm={12} className="mb-3 d-flex">
+          <Col key={cert.verifyUrl} xl={3} lg={4} md={6} sm={12} className="mb-3 d-flex">
             <Card href={cert.verifyUrl}>
               <div style={{ display: "flex", gap: "0.9em", alignItems: "flex-start" }}>
                 {cert.issuer && (
