@@ -1,4 +1,5 @@
 import React from "react";
+import { youtubeThumbnail } from "@/Lib";
 import { formatDate } from "@/Lib/formatDate";
 import { formatViews } from "@/Lib/formatViews";
 import { BLOG_URL, FREECODECAMP_BLOG_URL, YOUTUBE_URL } from "@/siteConfig";
@@ -15,8 +16,6 @@ function MoreLink({ href, children }) {
     </a>
   );
 }
-
-const thumbnail = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 export default function BlogsAndVideos({ blogs, videos }) {
   return (
@@ -55,10 +54,10 @@ export default function BlogsAndVideos({ blogs, videos }) {
 
         <Row className="align-items-stretch">
           {videos.map((video) => (
-            <Col lg={4} md={6} key={video.id} className="mb-3 d-flex">
+            <Col xl={3} lg={4} md={6} key={video.id} className="mb-3 d-flex">
               <MediaCard
                 href={video.url}
-                image={thumbnail(video.id)}
+                image={youtubeThumbnail(video.id)}
                 aspect="16 / 9"
                 badge={video.isLatest ? "LATEST" : null}
               >
