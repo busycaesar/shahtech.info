@@ -2,112 +2,119 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The site's whole colour scheme and shape. Values follow GitHub's dark profile page. */
+:root {
+  --color-page-bg: #0d1117;
+  --color-header-bg: #010409;
+  --color-surface: #0d1117;
+  --color-surface-border: #30363d;
+  --color-heading: #e6edf3;
+  --color-text: #e6edf3;
+  --color-text-secondary: #c9d1d9;
+  --color-text-muted: #8b949e;
+  --color-link: #4493f8;
+  --color-card-accent: #30363d;
+  --color-button-bg: #21262d;
+  --color-button-hover-bg: #30363d;
+  --color-button-text: #c9d1d9;
+  --color-button-border: #30363d;
+  --color-active: #238636;
+  --color-on-active: #ffffff;
+  --color-placeholder: #161b22;
+  --color-code-bg: #151b23;
+  --color-divider: #21262d;
+  --color-tab-underline: #f78166;
+  --color-counter-bg: rgba(110, 118, 129, 0.4);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --radius-card: 6px;
+  --card-accent-width: 1px;
+  --label-green-bg: rgba(46, 160, 67, 0.15);
+  --label-green-text: #3fb950;
+  --label-gray-bg: rgba(110, 118, 129, 0.2);
+  --label-gray-text: #8b949e;
+  --label-navy-bg: rgba(56, 139, 253, 0.15);
+  --label-navy-text: #4493f8;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* The page follows the sky in Toronto (see useSkyTheme). Night is the default look above;
+   the other phases only tint the background and the tab underline. */
+[data-sky="dawn"] {
+  --color-page-bg: #16121a;
+  --color-header-bg: #0b080d;
+  --color-tab-underline: #ffa657;
+}
+
+[data-sky="day"] {
+  --color-page-bg: #111720;
+  --color-header-bg: #060a10;
+}
+
+[data-sky="dusk"] {
+  --color-page-bg: #171220;
+  --color-header-bg: #0c0813;
+  --color-tab-underline: #db61a2;
+}
+
 body {
+  transition: background-color 2s ease;
   overflow-x: hidden;
-  background-color: #f1f2ee !important;
+  background-color: var(--color-page-bg) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
 }
 
 h1,
 h2,
 h3 {
-  color: #1b2a41 !important;
+  color: var(--color-heading) !important;
 }
 
-h1 {
-  margin-bottom: 0.75em !important;
+a {
+  color: var(--color-link);
 }
 
-li,
-p {
-  font-size: larger;
+/* Bootstrap's dark buttons, used for "All posts", "See all talks" and similar links. */
+.btn-dark {
+  background-color: var(--color-button-bg) !important;
+  border-color: var(--color-button-border) !important;
+  color: var(--color-button-text) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  padding: 5px 16px !important;
 }
 
-ul,
-p {
-  margin-bottom: 0.25em !important;
+.btn-dark:hover {
+  background-color: var(--color-button-hover-bg) !important;
 }
 
-.nav-bar {
-  background-color: #1b2a41;
-  color: #f1f2ee;
+/* Page frame, like github.com/<user>: a 296px profile column next to the main column. */
+.profile-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: inherit;
-  position: fixed;
+  gap: 24px;
+  align-items: flex-start;
 }
 
-.nav-bar-vertical a,
-.nav-bar-hamburger a {
-  text-decoration: none;
-  color: inherit;
+.profile-sidebar {
+  width: 296px;
+  flex-shrink: 0;
 }
 
-#profile-photo {
-  border: solid #b8d0eb 7px;
-  border-radius: 50%;
-  margin-bottom: 1.5em;
-}
-
-.main-content {
-  margin: 1.5em 7em;
+.profile-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .content-section {
-  padding: 4em 0 2em;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  scroll-margin-top: 1em;
-}
-
-#about {
-  min-height: min(100vh, 900px);
-  padding-top: 2em;
-}
-
-#about h1 {
-  margin-bottom: 0em !important;
-}
-
-#about .social-links img {
-  margin-top: 1em;
-  margin-right: 1.5em;
-}
-
-#technical-skills h2 {
-  margin: 0.25em 0;
-  margin-bottom: 0.75em;
-}
-
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.tech-logo {
-  margin-right: 1em;
-}
-
-.tech-logo-name {
-  text-align: center;
-  visibility: hidden;
-  background-color: #1b2a41;
-  color: #f1f2ee;
-  padding: 0.25em;
-  border-radius: 10px;
-}
-
-.tech-logo:hover .tech-logo-name {
-  visibility: initial;
-}
-
-.form-field {
-  width: fit-content;
-  margin: 1em 0;
 }
 
 @keyframes badge-blink {
@@ -126,56 +133,786 @@ p {
   animation: badge-blink 1.4s ease-in-out infinite;
 }
 
-@media screen and (max-width: 1200px) {
-  #profile-photo {
-    width: 100px;
-    height: 100px;
-    border: solid #b8d0eb 3px;
+.profile-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-surface-border);
+}
+
+.profile-name {
+  font-size: 24px !important;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 16px 0 0 !important;
+}
+
+.profile-username {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.top-bar {
+  padding: 16px 16px 8px;
+}
+
+/* The tab bar scrolls sideways on narrow screens without showing a scrollbar, as on GitHub. */
+.profile-tabs-nav {
+  scrollbar-width: none;
+}
+
+.profile-tabs-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.readme-header {
+  padding: 24px 24px 0;
+}
+
+.readme-body {
+  padding: 16px 24px 24px;
+}
+
+/* Phones, like GitHub: the profile column goes above the content, with a small avatar beside the names. */
+@media screen and (max-width: 767px) {
+  .top-bar {
+    padding: 12px 16px 8px;
   }
-  .main-content {
-    margin: 1.5em 4em;
+  .profile-container {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+  .profile-container-sidebar-desktop-only .profile-sidebar {
+    display: none;
+  }
+  .profile-sidebar {
+    width: 100%;
+  }
+  .profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .profile-avatar {
+    width: 16%;
+    min-width: 64px;
+  }
+  .profile-name {
+    margin: 0 !important;
+  }
+  .profile-main {
+    width: 100%;
+  }
+  .readme-header {
+    padding: 12px 16px 0;
+  }
+  .readme-body {
+    padding: 12px 16px 16px;
   }
 }
 
-@media screen and (max-width: 700px) {
-  #profile-photo {
-    width: 85px;
-    height: 85px;
-  }
-  .main-content {
-    margin: 1.5em 2em;
+/* Tabs start at the page's left edge, under the username, as on GitHub. */
+.profile-tabs {
+  padding: 0 16px;
+}
+
+/* GitHub's Repositories list, two items per row. */
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  border-top: 1px solid var(--color-divider);
+}
+
+/* Every card on every tab has the same layout and height: 3 title lines, a label line, then the details
+   (a talk's 2 detail lines being the tallest), so switching tabs only changes the content. */
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 202px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.list-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Titles stop at 3 lines and always take that space, so the details below start at the same place on every card. */
+.list-item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-height: 3.9em;
+  margin: 0 0 4px;
+  font-size: 20px !important;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.list-item-title a {
+  color: var(--color-link) !important;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.list-item-title a:hover {
+  text-decoration: underline;
+}
+
+.list-label {
+  border: 1px solid var(--color-surface-border);
+  border-radius: 2em;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.list-label-active {
+  border-color: var(--color-active);
+  color: var(--label-green-text);
+}
+
+/* Holds a label (blogs, certificates) or a talk's link pills. Kept one pill tall even when empty,
+   so the details start at the same place on every tab. */
+.list-item-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  margin-bottom: 4px;
+}
+
+.list-item-description:empty,
+.list-item-meta:empty {
+  margin: 0;
+}
+
+.list-item-description {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Fixed slots (date, length, views) with same-width digits, so the words stay put between cards and tabs
+   and only the numbers change. Each slot fits its widest value, e.g. "Dec 12, 2026" and "15 min watch" (see .count-box). */
+.list-item-meta-inline {
+  display: grid;
+  grid-template-columns: 6.5em 8.5em auto;
+  column-gap: 16px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Wide enough for the longest count, e.g. "15" minutes or "12.3K" views. */
+.count-box {
+  display: inline-block;
+  min-width: 4.5ch;
+  text-align: right;
+}
+
+.list-item-meta-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* One line each, so a long group or venue name can't make one card taller than the rest. */
+.list-item-meta-stacked span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topic-pill {
+  background: rgba(56, 139, 253, 0.1);
+  color: var(--color-link) !important;
+  border-radius: 2em;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: none;
+}
+
+.topic-pill:hover {
+  background: var(--color-link);
+  color: var(--color-on-active) !important;
+}
+
+.list-item-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.list-item-image {
+  flex-shrink: 0;
+}
+
+.list-item-image img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--color-surface-border);
+  background: var(--color-placeholder);
+}
+
+@media screen and (max-width: 1011px) {
+  /* minmax(0, …) so a card can't grow wider than the screen to fit its content. */
+  .list-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media screen and (max-width: 599px) {
-  .nav-bar-vertical {
+.pagination-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.page-button {
+  min-width: 32px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-link);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.page-button:hover:not(:disabled):not(.page-button-current) {
+  border-color: var(--color-surface-border);
+}
+
+.page-button:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.page-button-current {
+  background: #1f6feb;
+  color: var(--color-on-active);
+}
+
+/* GitHub's Repositories tab: one repo per row, Star button and activity line on the right. */
+.repo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.repo-list-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.repo-list-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.repo-list-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 20px !important;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.repo-list-title a {
+  color: var(--color-link) !important;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.repo-list-title a:hover {
+  text-decoration: underline;
+}
+
+.repo-list-description {
+  max-width: 75%;
+  margin: 4px 0 8px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.repo-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.repo-meta a,
+.repo-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.repo-meta a:hover {
+  color: var(--color-link);
+}
+
+.repo-list-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.star-button {
+  display: flex;
+}
+
+.star-button a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-button-text);
+  background: var(--color-button-bg);
+  border: 1px solid var(--color-button-border);
+  text-decoration: none;
+}
+
+.star-button a:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.star-button a:last-child {
+  padding: 3px 4px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.star-button a:hover {
+  background: var(--color-button-hover-bg);
+}
+
+@media screen and (max-width: 767px) {
+  .repo-list-description {
+    max-width: none;
+  }
+  .repo-list-side svg {
     display: none;
   }
 }
 
-@media screen and (max-width: 575px) {
-  .nav-bar {
-    height: 7%;
-    display: flex;
-    align-items: inherit;
+
+/* Strava's widget is white and can't be restyled from outside its frame, so it is turned dark by inverting it.
+   Rotating the hues back afterwards keeps Strava's orange and the map colours close to the original. */
+.strava-widget {
+  display: block;
+  border: none;
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* The border sits outside the inverted widget so it keeps the site's own colour. */
+.strava-widget-frame {
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+/* "Right now" strip under the README: small stats in a row that wraps on narrow screens. */
+.right-now-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-card);
+  padding: 16px 24px;
+}
+
+.right-now-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.right-now-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.right-now-moon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The wide column takes the room left beside the fixed-width Strava widget; they stack on narrow screens. */
+.overview-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+}
+
+.overview-subheading {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Sets the map off from the gym stats above it. */
+.overview-subheading-divided {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-surface-border);
+}
+
+/* Its box stretches to the Strava widget's height. */
+.overview-wide-column {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.places-map-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Soft green ring that breathes around each pin on the places map. */
+@keyframes map-pin-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
   }
-  .main-content {
-    margin: 2em 1.5em;
-    padding-top: 3em;
+  50% {
+    opacity: 0.45;
   }
-  .content-section {
-    padding: 3em 0 1em;
-  }
-  #about {
-    min-height: auto;
-  }
-  #about h1 {
-    font-size: 2.5em !important;
-  }
-  #about h2 {
-    font-size: 1.25em !important;
-  }
-  #about .social-links img {
-    width: 60px;
-  }
+}
+
+.map-pin-pulse {
+  fill: #3fb950;
+  animation: map-pin-pulse 2.4s ease-in-out infinite;
+}
+
+/* Gym card (Lyfta), beside the Strava runs. */
+/* Only as tall as its content, so it doesn't stretch to the Strava widget's height. */
+.gym-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gym-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  color: var(--color-text-muted);
+}
+
+.gym-stats strong {
+  color: var(--color-heading);
+  font-size: 16px;
+}
+
+.gym-label {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.gym-latest {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+/* A full-width row at the bottom of the "right now" box, set off by a line. */
+.right-now-section {
+  flex-basis: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-surface-border);
+}
+
+/* Toronto sports: one column per team, three across, stacking on phones. */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.sports-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-heading) !important;
+  text-decoration: none;
+}
+
+.sports-card:hover .sports-team {
+  text-decoration: underline;
+}
+
+/* Fixed height so every team's lines start at the same level, whatever its logo's shape. */
+.sports-team img {
+  object-fit: contain;
+}
+
+.sports-team {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.sports-line {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sports-when {
+  color: var(--color-text-muted);
+}
+
+.sports-win {
+  font-weight: 600;
+  color: #3fb950;
+}
+
+.sports-loss {
+  font-weight: 600;
+  color: #f85149;
+}
+
+/* GitHub's callouts ("> [!TIP]", "> [!NOTE]"…): a coloured bar on the left and a title in the same colour. */
+/* Callouts share one row and wrap onto more rows on narrow screens. */
+.callout-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.callout {
+  padding: 8px 16px;
+  border-left: 4px solid var(--callout-color);
+}
+
+.callout-title {
+  margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--callout-color);
+}
+
+.callout p {
+  margin: 0;
+}
+
+/* GitHub's colours for each kind of callout. */
+.callout-note {
+  --callout-color: #4493f8;
+}
+
+.callout-tip {
+  --callout-color: #3fb950;
+}
+
+.callout-important {
+  --callout-color: #ab7df8;
+}
+
+/* The CN Tower cam and the planes map side by side, both 16:9; they stack on narrow screens. */
+.toronto-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.toronto-view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.toronto-view svg,
+.toronto-view-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 6px;
+}
+
+/* "Don't press": a quiet link-like button in the sidebar. */
+/* GitHub's red "danger" button, full width like the booking buttons, so it's hard to miss. */
+.dont-press-button {
+  width: 100%;
+  padding: 5px 16px;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  border-radius: 6px;
+  background: var(--color-button-bg);
+  font-size: 14px;
+  font-weight: 500;
+  color: #f85149;
+}
+
+.dont-press-button:hover {
+  border-color: #f85149;
+  background: #b62324;
+  color: #ffffff;
+}
+
+/* The fake blue screen: covers everything, Windows 10 blue, then fades out. */
+.fake-crash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0078d7;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+
+.fake-crash-fading {
+  opacity: 0;
+}
+
+.fake-crash-content {
+  max-width: 640px;
+  padding: 32px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.fake-crash-face {
+  margin-bottom: 24px;
+  font-size: 120px;
+  line-height: 1;
+}
+
+.fake-crash-small {
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+/* Slot machine: reels, a spin button and the prize, in one row that wraps on phones. */
+.slot-machine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-card);
+  padding: 12px 16px;
+}
+
+.slot-reels {
+  display: flex;
+  gap: 6px;
+}
+
+.slot-reel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 6px;
+  background: var(--color-code-bg);
+  font-size: 22px;
+}
+
+.slot-prize {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.slot-hint {
+  color: var(--color-text-muted);
+}
+
+.slot-jackpot {
+  color: #d29922;
+}
+
+/* The crawling bug: above the page, below the fake crash; only the bug itself takes clicks. */
+.crawling-bug {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9000;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.crawling-bug-squashed {
+  pointer-events: none;
+}
+
+.bug-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9000;
+  padding: 8px 14px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 6px;
+  background: var(--color-button-bg);
+  color: var(--color-heading);
+  font-size: 13px;
 }

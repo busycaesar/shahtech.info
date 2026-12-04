@@ -1,24 +1,12 @@
 import React from "react";
-import { Row, Col } from "react-bootstrap";
-import NavBar from "./navBar";
+import TopBar from "./topBar";
 
-const NAV_ITEMS = [
-  "About",
-  "Speaking",
-  "Blogs & Videos",
-  "Projects",
-  "Certificates",
-];
-
-export default function Layout(props) {
+// GitHub-style frame: a dark top bar above every page.
+export default function Layout({ children }) {
   return (
-    <Row>
-      <Col sm={2}>
-        <NavBar navBarItems={NAV_ITEMS} />
-      </Col>
-      <Col sm={10}>
-        <div className="main-content">{props.children}</div>
-      </Col>
-    </Row>
+    <>
+      <TopBar />
+      <main>{children}</main>
+    </>
   );
 }
