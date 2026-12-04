@@ -1,35 +1,20 @@
 import React from "react";
-import { useEffect, useState } from "react";
-import { Row, Col, Button } from "react-bootstrap";
-import ProjectSection from "@/Components/projectSection";
-import { getProjects } from "@/Lib";
+import RepoListItem from "@/Components/repoListItem";
+import MoreLink from "@/Components/moreLink";
 
-// Shows the top pinned repos, then the most recently worked-on ones, so GitHub activity updates the site.
-export default function Projects() {
-  const [projects, setProjects] = useState([]);
-  useEffect(() => {
-    getProjects()
-      .then(setProjects)
-      .catch((error) => console.error(error));
-  }, []);
+const REPOSITORIES_URL = "https://github.com/busycaesar?tab=repositories";
+
+// Top pinned repos, then the most recently worked-on and most-starred ones, as GitHub's Repositories list.
+export default function Projects({ projects }) {
   return (
     <div id="projects" className="content-section">
-      <h1>
-        <strong>PROJECTS</strong>
-      </h1>
-      <Row className="align-items-stretch">
+      <ul className="repo-list">
         {projects.map((project) => (
-          <Col key={project.url} xl={3} lg={4} md={6} sm={12} className="mb-3 d-flex">
-            <ProjectSection {...project} />
-          </Col>
+          <RepoListItem key={project.url} project={project} />
         ))}
-      </Row>
-      <div>
-        <a href="https://github.com/busycaesar?tab=repositories" target="_blank" rel="noopener noreferrer">
-          <Button variant="dark" className="!text-lg my-2">
-            All repos on GitHub
-          </Button>
-        </a>
+      </ul>
+      <div style={{ marginTop: "16px" }}>
+        <MoreLink href={REPOSITORIES_URL}>All repos on GitHub</MoreLink>
       </div>
     </div>
   );
