@@ -8,7 +8,7 @@ Check it out here: [shahtech.info](shahtech.info)
 
 ## Tech Stack
 
-![Image Alt](https://skillicons.dev/icons?i=nextjs,firebase)
+![Image Alt](https://skillicons.dev/icons?i=nextjs,react,vercel)
 
 ## Author
 
