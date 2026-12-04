@@ -1,51 +1,36 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import { isPastTalk, isOngoingTalk } from "@/Lib";
-import EngagementSection from "@/Components/engagementSection";
+import TalkItem from "@/Components/talkItem";
+import ListGrid from "@/Components/listGrid";
 import Label from "@/Components/label";
-import { Row, Col, Button } from "react-bootstrap";
-import { SPEAKING_PORTFOLIO_URL } from "@/siteConfig";
+import Pagination, { usePageFromUrl } from "@/Components/pagination";
 
-const PAST_TALKS_SHOWN = 8;
+const PAST_TALKS_PER_PAGE = 8;
 
 const byDate = (a, b) => (a.date || "").localeCompare(b.date || "");
 
-// Same rule GitHub uses to build README heading anchors, so the link lands on the talk.
-const toGitHubHeadingAnchor = (heading) =>
-  heading
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
-    .replace(/\s/g, "-");
+// Past talks, a page at a time, most recent first.
+function PastTalks({ past }) {
+  const pageCount = Math.ceil(past.length / PAST_TALKS_PER_PAGE);
+  const [page, setPage] = usePageFromUrl(pageCount);
+  const firstShown = (page - 1) * PAST_TALKS_PER_PAGE;
 
-// Opens the portfolio README at the first talk not shown here.
-function SeeAllTalks({ past }) {
-  const firstHiddenTalk = past[PAST_TALKS_SHOWN];
-  const href = `${SPEAKING_PORTFOLIO_URL}#${toGitHubHeadingAnchor(firstHiddenTalk.title)}`;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      <Button variant="dark" className="!text-lg my-2">
-        See all {past.length} talks
-      </Button>
-    </a>
+    <>
+      <TalkList engagements={past.slice(firstShown, firstShown + PAST_TALKS_PER_PAGE)} state="past" />
+      <Pagination pageCount={pageCount} currentPage={page} onSelect={setPage} />
+    </>
   );
 }
 
-function EngagementGrid({ engagements, state }) {
+function TalkList({ engagements, state }) {
   return (
-    <Row className="align-items-stretch">
+    <ListGrid>
       {engagements.map((engagement) => (
-        <Col
-          key={`${engagement.title}-${engagement.date}`}
-          xl={3}
-          lg={4}
-          md={6}
-          sm={12}
-          className="mb-3 d-flex"
-        >
-          <EngagementSection engagement={engagement} state={state} />
-        </Col>
+        <TalkItem key={`${engagement.title}-${engagement.date}`} engagement={engagement} state={state} />
       ))}
-    </Row>
+    </ListGrid>
   );
 }
 
@@ -83,31 +68,27 @@ export default function Speaking({ engagements, communities, today }) {
 
   return (
     <div id="speaking" className="content-section">
-      <h1>
-        <strong>SPEAKING</strong>
-      </h1>
 
       <CommunityLogos communities={communities} />
 
       {ongoing.length > 0 && (
         <div style={{ marginBottom: "2em" }}>
-          <Label tone="green">Ongoing</Label>
-          <EngagementGrid engagements={ongoing} state="ongoing" />
+          <Label tone="green" className="blinking-badge">Ongoing</Label>
+          <TalkList engagements={ongoing} state="ongoing" />
         </div>
       )}
 
       {upcoming.length > 0 && (
         <div style={{ marginBottom: "2em" }}>
-          <Label tone="green">Upcoming</Label>
-          <EngagementGrid engagements={upcoming} state="upcoming" />
+          <Label tone="green" className="blinking-badge">Upcoming · RSVP now</Label>
+          <TalkList engagements={upcoming} state="upcoming" />
         </div>
       )}
 
       {past.length > 0 && (
         <div>
           <Label tone="gray">Past</Label>
-          <EngagementGrid engagements={past.slice(0, PAST_TALKS_SHOWN)} state="past" />
-          {past.length > PAST_TALKS_SHOWN && <SeeAllTalks past={past} />}
+          <PastTalks past={past} />
         </div>
       )}
     </div>

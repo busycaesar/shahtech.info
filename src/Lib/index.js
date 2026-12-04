@@ -1,5 +1,5 @@
 export { getAllBlogs, pickBlogsToShow, getBlog } from "./blogs";
-export { getProjects } from "./github";
+export { getProjects, getCommitActivity } from "./github";
 export {
   getEngagements,
   isPastTalk,
@@ -9,4 +9,4 @@ export {
   getTalkCover,
 } from "./engagements";
 export { getProfile } from "./readme";
-export { getAllLongVideos, pickVideosToShow, youtubeThumbnail } from "./youtube";
+export { getAllLongVideos, pickVideosToShow, youtubeThumbnail, getLiveVideoId } from "./youtube";

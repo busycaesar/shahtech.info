@@ -1,15 +1,16 @@
 import React from "react";
 
 const TONES = {
-  green: { background: "#d1fae5", color: "#065f46" },
-  gray: { background: "#e5e7eb", color: "#374151" },
-  navy: { background: "#dbe4f0", color: "#1b2a41" },
+  green: { background: "var(--label-green-bg)", color: "var(--label-green-text)" },
+  gray: { background: "var(--label-gray-bg)", color: "var(--label-gray-text)" },
+  navy: { background: "var(--label-navy-bg)", color: "var(--label-navy-text)" },
 };
 
 // Small pill used to title a group inside a section.
-export default function Label({ tone = "navy", children }) {
+export default function Label({ tone = "navy", className, children }) {
   return (
     <span
+      className={className}
       style={{
         display: "inline-block",
         fontSize: "0.7rem",
