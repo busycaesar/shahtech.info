@@ -74,6 +74,7 @@ export const PROFESSIONAL_LINKS = [
   BLOG_URL,
   "https://medium.com/@busycaesar",
   "https://bsky.app/profile/busycaesar.bsky.social",
+  "https://www.threads.com/@busycaesar",
 ];
 
 export const STRAVA_PROFILE_URL = "https://www.strava.com/athletes/busycaesar";
